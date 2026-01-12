@@ -68,72 +68,72 @@ export default function AuthPage() {
                     containerClassName="absolute inset-0 w-full h-full"
                     fallbackColor="bg-gray-50"
                 />
-                <div className="relative z-20 min-h-full flex items-center justify-center p-4 py-20">
-                    <Card className="max-w-md w-full shadow-premium-lg border-gray-100/50 backdrop-blur-sm bg-white/90">
-                        <div className="text-center mb-8">
-                            <Heading level={2}>{isLogin ? "Welcome back" : "Create your account"}</Heading>
-                            <p className="text-gray-600 mt-2">
+                <div className="relative z-20 min-h-full flex items-center justify-center p-4 py-32 md:py-20">
+                    <Card className="max-w-md w-full shadow-premium-lg border-gray-100/50 backdrop-blur-sm bg-white/90 p-6 md:p-10 rounded-[2rem] md:rounded-[2.5rem]">
+                        <div className="text-center mb-10">
+                            <Heading level={2} className="text-3xl md:text-3xl font-black">{isLogin ? "Welcome back" : "Create your account"}</Heading>
+                            <p className="text-gray-500 mt-3 font-medium">
                                 {isLogin ? "Sign in to manage your clients" : "Start building your branded portal today"}
                             </p>
                         </div>
 
-                        <form onSubmit={handleAuth} className="space-y-4">
+                        <form onSubmit={handleAuth} className="space-y-5 md:space-y-6">
                             {!isLogin && (
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                    <label className="block text-[11px] font-black uppercase tracking-wider text-gray-400 mb-2 ml-1">Full Name</label>
                                     <input
                                         type="text"
                                         value={name}
                                         onChange={(e) => setName(e.target.value)}
-                                        className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all"
+                                        className="w-full h-12 md:h-14 px-5 rounded-2xl border border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all font-medium text-gray-900"
                                         placeholder="John Doe"
                                         required
                                     />
                                 </div>
                             )}
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <label className="block text-[11px] font-black uppercase tracking-wider text-gray-400 mb-2 ml-1">Email Address</label>
                                 <input
                                     type="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all"
+                                    className="w-full h-12 md:h-14 px-5 rounded-2xl border border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all font-medium text-gray-900"
                                     placeholder="you@example.com"
                                     required
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                <label className="block text-[11px] font-black uppercase tracking-wider text-gray-400 mb-2 ml-1">Password</label>
                                 <input
                                     type="password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all"
+                                    className="w-full h-12 md:h-14 px-5 rounded-2xl border border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all font-medium text-gray-900"
                                     placeholder="••••••••"
                                     required
                                 />
                             </div>
 
-                            {error && <p className="text-red-500 text-sm">{error}</p>}
+                            {error && <div className="p-4 rounded-xl bg-rose-50 border border-rose-100 text-rose-600 text-sm font-bold animate-in shake duration-300">{error}</div>}
 
-                            <Button type="submit" className="w-full h-12 font-bold" disabled={loading}>
-                                {loading ? "Please wait..." : (isLogin ? "Sign In" : "Create Account")}
+                            <Button type="submit" className="w-full h-14 md:h-16 font-black text-lg bg-brand-600 hover:bg-brand-700 text-white rounded-2xl shadow-xl shadow-brand-500/20 active:scale-[0.98] transition-all" disabled={loading}>
+                                {loading ? "Authenticating..." : (isLogin ? "Sign In" : "Get Started")}
                             </Button>
                         </form>
 
-                        <div className="mt-6">
-                            <div className="relative mb-6">
+                        <div className="mt-8 md:mt-10">
+                            <div className="relative mb-8">
                                 <div className="absolute inset-0 flex items-center">
-                                    <div className="w-full border-t border-gray-200"></div>
+                                    <div className="w-full border-t border-gray-100"></div>
                                 </div>
-                                <div className="relative flex justify-center text-sm">
-                                    <span className="px-2 bg-white/50 backdrop-blur-sm text-gray-500 font-medium">Or continue with</span>
+                                <div className="relative flex justify-center text-[11px] font-black uppercase tracking-[0.2em]">
+                                    <span className="px-4 bg-white/50 backdrop-blur-sm text-gray-400">Or continue with</span>
                                 </div>
                             </div>
 
                             <Button
                                 variant="outline"
-                                className="w-full h-12 flex items-center justify-center space-x-2 bg-white/80 hover:bg-white"
+                                className="w-full h-14 md:h-16 flex items-center justify-center space-x-3 bg-white hover:bg-gray-50 border-gray-100 rounded-2xl transition-all shadow-sm active:scale-[0.98]"
                                 onClick={async () => {
                                     setError("");
                                     try {
@@ -162,16 +162,16 @@ export default function AuthPage() {
                                         d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                                     />
                                 </svg>
-                                <span>Google</span>
+                                <span className="font-bold">Google account</span>
                             </Button>
                         </div>
 
-                        <div className="mt-8 text-center border-t border-gray-100 pt-6">
+                        <div className="mt-10 text-center border-t border-gray-50 pt-8">
                             <button
                                 onClick={() => setIsLogin(!isLogin)}
-                                className="text-sm font-bold text-brand-600 hover:text-brand-700"
+                                className="text-sm font-black text-brand-600 hover:text-brand-700 transition-colors"
                             >
-                                {isLogin ? "Don't have an account? Sign up" : "Already have an account? Sign in"}
+                                {isLogin ? "New to ClientPort? Create Account" : "Already an expert? Sign In"}
                             </button>
                         </div>
                     </Card>

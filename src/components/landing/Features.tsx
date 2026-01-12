@@ -77,24 +77,25 @@ export function Features() {
                 <div className="grid lg:grid-cols-12 gap-16 lg:gap-24 items-start">
 
                     {/* Left Column: Headline & Bio */}
-                    <div className="lg:col-span-5 sticky top-32">
+                    <div className="lg:col-span-5 md:sticky md:top-32 mb-12 lg:mb-0">
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, ease: "easeOut" }}
+                            className="px-2"
                         >
                             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider mb-6">
                                 <Zap className="w-3 h-3" />
                                 <span>The Standard for Professionals</span>
                             </div>
 
-                            <Heading level={2} className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] mb-8 text-gray-900">
+                            <Heading level={2} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] mb-6 md:mb-8 text-gray-900">
                                 Everything you need <br />
                                 <span className="text-gray-400">to look professional.</span>
                             </Heading>
 
-                            <p className="text-xl text-gray-500 font-medium leading-relaxed max-w-md">
+                            <p className="text-lg md:text-xl text-gray-500 font-medium leading-relaxed max-w-md">
                                 Stop using five different apps to manage one client.
                                 Everything is now in one premium, unified space.
                             </p>

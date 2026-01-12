@@ -63,7 +63,7 @@ export function Hero() {
 
                         {/* Headline */}
                         <motion.div variants={itemVariants}>
-                            <Heading className="mb-8 text-5xl md:text-7xl lg:text-[5.5rem] font-black tracking-tight leading-[1.02] text-gray-900">
+                            <Heading className="mb-6 text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-black tracking-tight leading-[1.05] md:leading-[1.02] text-gray-900 px-2 lg:px-0">
                                 One professional link <br className="hidden md:block" />
                                 <span className="bg-gradient-to-br from-brand-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent italic px-1">
                                     per client.
@@ -73,18 +73,18 @@ export function Hero() {
 
                         {/* Subheadline */}
                         <motion.div variants={itemVariants}>
-                            <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                            <p className="text-lg md:text-2xl text-gray-600 mb-10 md:mb-12 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium px-4 lg:px-0">
                                 Files, invoices, and updates in one premium portal. <br className="hidden sm:block" />
                                 Transform your workflow and get paid faster.
                             </p>
                         </motion.div>
 
                         {/* CTAs */}
-                        <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center gap-5 justify-center lg:justify-start">
-                            <Link href="/auth">
+                        <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center gap-4 md:gap-5 justify-center lg:justify-start px-6 lg:px-0">
+                            <Link href="/auth" className="w-full sm:w-auto">
                                 <Button
                                     size="lg"
-                                    className="group relative w-full sm:w-auto h-16 px-12 text-lg font-bold
+                                    className="group relative w-full h-14 md:h-16 px-10 md:px-12 text-base md:text-lg font-bold
                       bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500
                       shadow-xl shadow-brand-500/20 border-none transition-all duration-300
                       active:scale-95"
@@ -93,11 +93,11 @@ export function Hero() {
                                     <div className="absolute inset-0 rounded-xl bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity blur-xl -z-10" />
                                 </Button>
                             </Link>
-                            <Link href="#how-it-works">
+                            <Link href="#how-it-works" className="w-full sm:w-auto">
                                 <Button
                                     variant="outline"
                                     size="lg"
-                                    className="w-full sm:w-auto h-16 px-12 text-lg font-bold border-gray-200/60
+                                    className="w-full h-14 md:h-16 px-10 md:px-12 text-base md:text-lg font-bold border-gray-200/60
                       bg-white/30 backdrop-blur-lg hover:bg-white/50 hover:border-brand-200
                       transition-all duration-300 group"
                                 >

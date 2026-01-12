@@ -118,33 +118,33 @@ export default function DashboardPage() {
             <Header />
 
             <main className="flex-grow max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 py-12 md:py-20 w-full animate-in fade-in duration-700">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-10 mb-16 px-2">
-                    <div>
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 md:gap-10 mb-12 md:mb-16 px-2">
+                    <div className="text-center md:text-left">
                         {isFetching ? (
-                            <div className="space-y-3">
+                            <div className="space-y-3 flex flex-col items-center md:items-start">
                                 <Skeleton className="h-10 w-64" />
                                 <Skeleton className="h-4 w-48" />
                             </div>
                         ) : (
                             <>
-                                <Heading level={1} className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight">
+                                <Heading level={1} className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight">
                                     Welcome back, {freelancerData?.name?.split(' ')[0] || 'Freelancer'} 👋
                                 </Heading>
-                                <p className="text-gray-500 mt-4 text-xl font-medium max-w-md leading-relaxed">Let’s get your clients paid.</p>
+                                <p className="text-gray-500 mt-3 md:mt-4 text-lg md:text-xl font-medium max-w-md leading-relaxed">Let’s get your clients paid.</p>
                             </>
                         )}
                     </div>
-                    <div className="flex items-center gap-4">
+                    <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
                         <Button
                             variant="outline"
                             onClick={() => setIsInvoiceModalOpen(true)}
-                            className="flex items-center space-x-2 h-14 px-8 border-gray-200 text-gray-600 hover:text-gray-900 transition-all rounded-2xl bg-white shadow-sm hover:shadow-md"
+                            className="flex items-center justify-center space-x-2 h-14 px-8 border-gray-200 text-gray-600 hover:text-gray-900 transition-all rounded-2xl bg-white shadow-sm hover:shadow-md w-full sm:w-auto"
                         >
                             <FileText className="w-5 h-5" />
                             <span className="font-bold">New Invoice</span>
                         </Button>
-                        <Link href="/dashboard/invite">
-                            <Button className="flex items-center space-x-2 h-14 px-8 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl shadow-xl shadow-brand-500/20 border-none transition-all hover:scale-[1.02] active:scale-[0.98]">
+                        <Link href="/dashboard/invite" className="w-full sm:w-auto">
+                            <Button className="flex items-center justify-center space-x-2 h-14 px-8 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl shadow-xl shadow-brand-500/20 border-none transition-all hover:scale-[1.02] active:scale-[0.98] w-full sm:w-auto">
                                 <Plus className="w-5 h-5" />
                                 <span className="font-bold">Invite Client</span>
                             </Button>
@@ -315,7 +315,7 @@ export default function DashboardPage() {
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden">
+                    <div className="bg-white rounded-[2rem] md:rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden">
                         {isFetching ? (
                             <div className="p-8 space-y-4">
                                 <TableRowSkeleton />
@@ -323,99 +323,165 @@ export default function DashboardPage() {
                                 <TableRowSkeleton />
                             </div>
                         ) : clients.length > 0 ? (
-                            <div className="overflow-x-auto">
-                                <table className="w-full text-left border-collapse">
-                                    <thead>
-                                        <tr className="bg-gray-50/50">
-                                            <th className="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Client Details</th>
-                                            <th className="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Status</th>
-                                            <th className="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Quick Actions</th>
-                                            <th className="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]"></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="divide-y divide-gray-50">
-                                        {clients.map((client) => (
-                                            <React.Fragment key={client.id}>
-                                                <tr className="hover:bg-gray-50/80 transition-all duration-200 group">
-                                                    <td className="px-8 py-7">
-                                                        <div className="flex items-center gap-4">
-                                                            <div className="relative">
-                                                                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-brand-500/20 transform group-hover:scale-110 transition-transform">
-                                                                    {client.name.charAt(0)}
+                            <>
+                                {/* Mobile Card View */}
+                                <div className="block md:hidden divide-y divide-gray-50">
+                                    {clients.map((client) => (
+                                        <div key={client.id} className="p-6 space-y-6">
+                                            <div className="flex items-center gap-4">
+                                                <div className="relative">
+                                                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center text-white font-black text-lg">
+                                                        {client.name.charAt(0)}
+                                                    </div>
+                                                    <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-white rounded-full flex items-center justify-center shadow-sm">
+                                                        <div className={cn("w-2 h-2 rounded-full", client.status === "active" ? "bg-emerald-500" : "bg-amber-500")} />
+                                                    </div>
+                                                </div>
+                                                <div className="flex-grow overflow-hidden">
+                                                    <div className="font-black text-gray-900 truncate">{client.name}</div>
+                                                    <div className="text-xs font-medium text-gray-400 truncate lowercase">{client.email}</div>
+                                                </div>
+                                                <div className={cn(
+                                                    "px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider border whitespace-nowrap",
+                                                    client.status === "active"
+                                                        ? "bg-emerald-50 text-emerald-700 border-emerald-100"
+                                                        : "bg-amber-50 text-amber-700 border-amber-100"
+                                                )}>
+                                                    {client.status}
+                                                </div>
+                                            </div>
+
+                                            <div className="flex items-center gap-3">
+                                                <button
+                                                    onClick={() => setUploadingForClient(uploadingForClient === client.id ? null : client.id)}
+                                                    className={cn(
+                                                        "flex-grow h-12 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
+                                                        uploadingForClient === client.id
+                                                            ? "bg-rose-50 text-rose-600 border border-rose-100"
+                                                            : "bg-gray-50 text-gray-500 border border-transparent"
+                                                    )}
+                                                >
+                                                    {uploadingForClient === client.id ? "Cancel" : "Upload File"}
+                                                </button>
+                                                <Link
+                                                    href={`/client/${client.id}`}
+                                                    target="_blank"
+                                                    className="flex-grow h-12 rounded-xl text-xs font-black uppercase tracking-widest bg-gray-900 text-white flex items-center justify-center gap-2 shadow-lg shadow-gray-900/10"
+                                                >
+                                                    Portal <ArrowRight className="w-3 h-3" />
+                                                </Link>
+                                            </div>
+
+                                            {uploadingForClient === client.id && (
+                                                <div className="pt-4 border-t border-gray-50 animate-in slide-in-from-top-2">
+                                                    <FileUpload
+                                                        clientId={client.id}
+                                                        freelancerId={freelancerData.id}
+                                                        onUploadComplete={() => {
+                                                            setTimeout(() => setUploadingForClient(null), 2000);
+                                                        }}
+                                                    />
+                                                </div>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+
+                                {/* Desktop Table View */}
+                                <div className="hidden md:block overflow-x-auto">
+                                    <table className="w-full text-left border-collapse">
+                                        <thead>
+                                            <tr className="bg-gray-50/50">
+                                                <th className="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Client Details</th>
+                                                <th className="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Status</th>
+                                                <th className="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Quick Actions</th>
+                                                <th className="px-8 py-6 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-gray-50">
+                                            {clients.map((client) => (
+                                                <React.Fragment key={client.id}>
+                                                    <tr className="hover:bg-gray-50/80 transition-all duration-200 group">
+                                                        <td className="px-8 py-7">
+                                                            <div className="flex items-center gap-4">
+                                                                <div className="relative">
+                                                                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-brand-500/20 transform group-hover:scale-110 transition-transform">
+                                                                        {client.name.charAt(0)}
+                                                                    </div>
+                                                                    <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-white rounded-full flex items-center justify-center shadow-sm">
+                                                                        <div className={cn("w-2 h-2 rounded-full", client.status === "active" ? "bg-emerald-500" : "bg-amber-500")} />
+                                                                    </div>
                                                                 </div>
-                                                                <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-white rounded-full flex items-center justify-center shadow-sm">
-                                                                    <div className={cn("w-2 h-2 rounded-full", client.status === "active" ? "bg-emerald-500" : "bg-amber-500")} />
+                                                                <div>
+                                                                    <div className="font-black text-gray-900 leading-tight mb-1">{client.name}</div>
+                                                                    <div className="text-sm font-medium text-gray-400 lowercase">{client.email}</div>
                                                                 </div>
-                                                            </div>
-                                                            <div>
-                                                                <div className="font-black text-gray-900 leading-tight mb-1">{client.name}</div>
-                                                                <div className="text-sm font-medium text-gray-400 lowercase">{client.email}</div>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td className="px-8 py-7">
-                                                        <span className={cn(
-                                                            "inline-flex items-center px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider border shadow-sm",
-                                                            client.status === "active"
-                                                                ? "bg-emerald-50 text-emerald-700 border-emerald-100"
-                                                                : "bg-amber-50 text-amber-700 border-amber-100"
-                                                        )}>
-                                                            <div className={cn("w-1.5 h-1.5 rounded-full mr-2", client.status === "active" ? "bg-emerald-500" : "bg-amber-500")} />
-                                                            {client.status}
-                                                        </span>
-                                                    </td>
-                                                    <td className="px-8 py-7">
-                                                        <div className="flex items-center space-x-3">
-                                                            <button
-                                                                onClick={() => setUploadingForClient(uploadingForClient === client.id ? null : client.id)}
-                                                                className={cn(
-                                                                    "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
-                                                                    uploadingForClient === client.id
-                                                                        ? "bg-rose-50 text-rose-600 border border-rose-100"
-                                                                        : "bg-gray-50 text-gray-500 hover:bg-brand-50 hover:text-brand-600 border border-transparent hover:border-brand-100"
-                                                                )}
-                                                            >
-                                                                {uploadingForClient === client.id ? "Cancel" : "Upload"}
-                                                            </button>
-                                                            <Link
-                                                                href={`/client/${client.id}`}
-                                                                target="_blank"
-                                                                className="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest bg-gray-900 text-white hover:bg-black transition-all flex items-center gap-2 shadow-lg shadow-gray-900/10 hover:shadow-gray-900/20 transform hover:-translate-y-0.5 active:translate-y-0"
-                                                            >
-                                                                Portal <ArrowRight className="w-3 h-3" />
-                                                            </Link>
-                                                        </div>
-                                                    </td>
-                                                    <td className="px-8 py-7 text-right">
-                                                        <button className="w-10 h-10 rounded-xl flex items-center justify-center text-gray-300 hover:text-brand-600 hover:bg-brand-50 transition-all">
-                                                            <MoreHorizontal className="w-5 h-5" />
-                                                        </button>
-                                                    </td>
-                                                </tr>
-                                                {uploadingForClient === client.id && (
-                                                    <tr className="bg-gray-50/30 animate-in slide-in-from-top-2 duration-300">
-                                                        <td colSpan={4} className="px-8 py-8">
-                                                            <div className="max-w-xl mx-auto bg-white rounded-[2rem] shadow-xl shadow-gray-200/50 border border-gray-100 p-8">
-                                                                <div className="mb-6">
-                                                                    <Heading level={3} className="text-xl font-black text-gray-900 mb-2">Upload Files</Heading>
-                                                                    <p className="text-sm font-medium text-gray-500">Share secure documents with {client.name}.</p>
-                                                                </div>
-                                                                <FileUpload
-                                                                    clientId={client.id}
-                                                                    freelancerId={freelancerData.id}
-                                                                    onUploadComplete={() => {
-                                                                        setTimeout(() => setUploadingForClient(null), 2000);
-                                                                    }}
-                                                                />
                                                             </div>
                                                         </td>
+                                                        <td className="px-8 py-7">
+                                                            <span className={cn(
+                                                                "inline-flex items-center px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider border shadow-sm",
+                                                                client.status === "active"
+                                                                    ? "bg-emerald-50 text-emerald-700 border-emerald-100"
+                                                                    : "bg-amber-50 text-amber-700 border-amber-100"
+                                                            )}>
+                                                                <div className={cn("w-1.5 h-1.5 rounded-full mr-2", client.status === "active" ? "bg-emerald-500" : "bg-amber-500")} />
+                                                                {client.status}
+                                                            </span>
+                                                        </td>
+                                                        <td className="px-8 py-7">
+                                                            <div className="flex items-center space-x-3">
+                                                                <button
+                                                                    onClick={() => setUploadingForClient(uploadingForClient === client.id ? null : client.id)}
+                                                                    className={cn(
+                                                                        "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
+                                                                        uploadingForClient === client.id
+                                                                            ? "bg-rose-50 text-rose-600 border border-rose-100"
+                                                                            : "bg-gray-50 text-gray-500 hover:bg-brand-50 hover:text-brand-600 border border-transparent hover:border-brand-100"
+                                                                    )}
+                                                                >
+                                                                    {uploadingForClient === client.id ? "Cancel" : "Upload"}
+                                                                </button>
+                                                                <Link
+                                                                    href={`/client/${client.id}`}
+                                                                    target="_blank"
+                                                                    className="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest bg-gray-900 text-white hover:bg-black transition-all flex items-center gap-2 shadow-lg shadow-gray-900/10 hover:shadow-gray-900/20 transform hover:-translate-y-0.5 active:translate-y-0"
+                                                                >
+                                                                    Portal <ArrowRight className="w-3 h-3" />
+                                                                </Link>
+                                                            </div>
+                                                        </td>
+                                                        <td className="px-8 py-7 text-right">
+                                                            <button className="w-10 h-10 rounded-xl flex items-center justify-center text-gray-300 hover:text-brand-600 hover:bg-brand-50 transition-all">
+                                                                <MoreHorizontal className="w-5 h-5" />
+                                                            </button>
+                                                        </td>
                                                     </tr>
-                                                )}
-                                            </React.Fragment>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
+                                                    {uploadingForClient === client.id && (
+                                                        <tr className="bg-gray-50/30 animate-in slide-in-from-top-2 duration-300">
+                                                            <td colSpan={4} className="px-8 py-8">
+                                                                <div className="max-w-xl mx-auto bg-white rounded-[2rem] shadow-xl shadow-gray-200/50 border border-gray-100 p-8">
+                                                                    <div className="mb-6">
+                                                                        <Heading level={3} className="text-xl font-black text-gray-900 mb-2">Upload Files</Heading>
+                                                                        <p className="text-sm font-medium text-gray-500">Share secure documents with {client.name}.</p>
+                                                                    </div>
+                                                                    <FileUpload
+                                                                        clientId={client.id}
+                                                                        freelancerId={freelancerData.id}
+                                                                        onUploadComplete={() => {
+                                                                            setTimeout(() => setUploadingForClient(null), 2000);
+                                                                        }}
+                                                                    />
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    )}
+                                                </React.Fragment>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </>
                         ) : (
                             <div className="py-24 px-8 text-center bg-gray-50/20">
                                 <div className="max-w-md mx-auto">

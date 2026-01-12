@@ -62,12 +62,12 @@ export function Security() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 1 }}
-                    className="relative inline-block mb-12"
+                    className="relative inline-block mb-10 md:mb-12"
                 >
                     {/* Oversized Decorative Icon */}
-                    <Lock className="w-24 h-24 text-white opacity-[0.03] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-[2.5]" />
-                    <div className="relative w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                        <ShieldCheck className="w-8 h-8 text-brand-400" />
+                    <Lock className="w-16 h-16 md:w-24 md:h-24 text-white opacity-[0.03] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-[2] md:scale-[2.5]" />
+                    <div className="relative w-14 h-14 md:w-16 md:h-16 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 backdrop-blur-sm">
+                        <ShieldCheck className="w-7 h-7 md:w-8 md:h-8 text-brand-400" />
                     </div>
                 </motion.div>
 
@@ -76,13 +76,14 @@ export function Security() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8 }}
+                    className="px-2"
                 >
-                    <Heading level={2} className="text-white text-4xl md:text-5xl lg:text-6xl font-black mb-8 tracking-tight leading-[1.1]">
+                    <Heading level={2} className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-6 md:mb-8 tracking-tight leading-[1.1]">
                         Enterprise-grade security, <br />
-                        <span className="text-white/40">designed for independent stars.</span>
+                        <span className="text-white/40 text-2xl sm:text-3xl md:text-5xl lg:text-6xl">designed for independent stars.</span>
                     </Heading>
 
-                    <p className="text-white/50 text-xl max-w-2xl mx-auto leading-relaxed font-medium mb-20">
+                    <p className="text-white/50 text-base md:text-xl max-w-2xl mx-auto leading-relaxed font-medium mb-12 md:mb-20">
                         Your data and your clients' files are protected with industry-standard encryption.
                         Focus on your craft, we'll focus on the safety.
                     </p>
